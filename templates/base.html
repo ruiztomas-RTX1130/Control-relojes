@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo | Control de relojes</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-icon">◷</span> TEMPO <small>GESTIÓN DE INVENTARIO</small></div>
+<nav><a href="{{ url_for('inicio') }}" class="{{ 'active' if request.endpoint=='inicio' else '' }}">▦ &nbsp; Panel principal</a>
+<a href="{{ url_for('historial') }}" class="{{ 'active' if request.endpoint=='historial' else '' }}">◷ &nbsp; Historial</a><a href="{{ url_for('exportar') }}">⇩ &nbsp; Exportar CSV</a></nav>
+<div class="sidebar-foot">Sistema de inventario · Colombia 🇨🇴<br>Proyecto educativo en Python</div></aside>
+<main class="main"><header><div><div class="overline">CONTROL DE INVENTARIO</div><h1>{% block title %}{% endblock %}</h1><p class="subtitle">{% block subtitle %}{% endblock %}</p></div><span class="badge">● Sistema local</span></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>Tempo Inventory · Desarrollado con Python, Flask y SQLite</footer></main></div></body></html>
